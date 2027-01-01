@@ -78,3 +78,7 @@ notice when changing the manual.
 Original maintenance scripts use [MIT](LICENSE-CODE). The lecture material and
 manual adaptation retain [CC BY-NC-SA 4.0](LICENSE); the script license does not
 relicense that content.
+
+## CI security checks
+
+Pull requests and pushes run a checksum-verified, redacted Gitleaks scan of the tracked snapshot (not Git history), and CodeQL with a fail-closed high-severity/error gate. Third-party Actions are pinned to commit SHAs. CodeQL analyzes the repository Python maintenance tools; generated GNU Info and copied source documents are covered by the secret scan and existing content/navigation checks. No Python dependency graph; runner OS packages are outside advisory scope.
