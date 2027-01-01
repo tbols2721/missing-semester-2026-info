@@ -24,6 +24,9 @@ jobs:
         run: make install INFODIR="$RUNNER_TEMP/missing-semester-info" && info -d "$RUNNER_TEMP/missing-semester-info" missing-semester-2026 Git -o /dev/null
   static:
     name: CodeQL source analysis
+    # Scan the full configured source scope, not just the PR diff.
+    env:
+      CODEQL_ACTION_DIFF_INFORMED_QUERIES: 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
